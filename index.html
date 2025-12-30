@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sargodha Gold | Premium Fresh Kinnu</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF8C00', // Dark Orange
+                            light: '#FFB347', // Light Orange
+                            green: '#2E8B57', // Sea Green (Leaf)
+                            dark: '#1F2937',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1582979512210-99b6a53385f9?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .float-whatsapp {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-dark antialiased bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                    <span class="font-serif text-2xl font-bold text-brand-orange">Sargodha<span class="text-brand-dark">Gold</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-brand-orange font-medium">Home</a>
+                    <a href="#features" class="text-gray-700 hover:text-brand-orange font-medium">Why Us?</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-brand-orange font-medium">Pricing</a>
+                    <a href="#contact" class="text-gray-700 hover:text-brand-orange font-medium">Contact</a>
+                </div>
+                <button onclick="scrollToPricing()" class="bg-brand-orange hover:bg-orange-600 text-white px-6 py-2 rounded-full font-semibold transition shadow-lg transform hover:-translate-y-0.5">
+                    Order Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center px-4 relative">
+        <div class="max-w-4xl mx-auto text-white" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            <div class="inline-block bg-brand-green text-white px-4 py-1 rounded-full text-sm font-bold mb-6 animate-bounce">
+                🚀 WHOLESALE ALERT: 50% OFF MARKET RATES
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                The Sweetest Treasure of <br> <span class="text-brand-light">Sargodha</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 font-light opacity-90">
+                Premium Export Quality Kinnu. Hand-picked at dawn, delivered to your doorstep by dusk.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToPricing()" class="bg-brand-orange hover:bg-orange-600 text-white text-lg px-8 py-4 rounded-full font-bold transition shadow-xl transform hover:scale-105 border-2 border-brand-orange">
+                    Buy Farm Fresh <i class="fa-solid fa-basket-shopping ml-2"></i>
+                </button>
+                <button onclick="document.getElementById('video-modal').showModal()" class="bg-transparent hover:bg-white/10 text-white text-lg px-8 py-4 rounded-full font-bold transition border-2 border-white backdrop-blur-sm">
+                    Watch Harvest
+                </button>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mb-4">Why Our Kinnu is Different</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Don't settle for dry, store-bought oranges. Experience the explosion of juice and flavor that only Sargodha soil can produce.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 text-center group border-b-4 border-brand-orange">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-tag text-3xl text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">50% Cheaper</h3>
+                    <p class="text-gray-600">We cut out the middleman. You buy directly from the farm, saving massive costs while the farmer earns fair pay.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 text-center group border-b-4 border-brand-green">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-clock text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Harvested 24hrs Ago</h3>
+                    <p class="text-gray-600">The oranges in markets are weeks old. Ours are plucked only after you order. Taste the difference of true freshness.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 text-center group border-b-4 border-brand-orange">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-droplet text-3xl text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Maximum Juice Content</h3>
+                    <p class="text-gray-600">Sargodha's climate creates thin-skinned Kinnu packed with Vitamin C and 30% more juice than other varieties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Middle CTA Banner -->
+    <section class="py-16 bg-brand-green text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-white opacity-10 rounded-full -ml-32 -mb-32"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between relative z-10">
+            <div class="mb-8 md:mb-0 text-center md:text-left">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-2">Bulk Buying for Families & Events?</h2>
+                <p class="text-green-100 text-lg">Get an additional discount on orders above 40KG.</p>
+            </div>
+            <a href="https://wa.me/923360541922?text=I%20am%20interested%20in%20bulk%20buying%20Kinnu" target="_blank" class="bg-white text-brand-green font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition transform hover:scale-105">
+                <i class="fa-brands fa-whatsapp mr-2"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-orange-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-brand-orange font-bold tracking-wider uppercase text-sm">Direct From Farm Prices</span>
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">Pick Your Box</h2>
+                <p class="text-gray-600 mt-2">Free Delivery within Sargodha. Minimal charges for other cities.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Family Pack -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition duration-300 relative">
+                    <img src="https://images.unsplash.com/photo-1547514701-42782101795e?q=80&w=600&auto=format&fit=crop" alt="Oranges" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900">Family Sampler</h3>
+                        <p class="text-gray-500 text-sm mb-4">Perfect for a small family week.</p>
+                        <div class="flex items-end gap-2 mb-6">
+                            <span class="text-3xl font-bold text-brand-orange">Rs 800</span>
+                            <span class="text-gray-400 line-through mb-1">Rs 1600</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> 10 KG Weight</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Premium Size (Large)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Hand Polished</li>
+                        </ul>
+                        <button onclick="orderNow('Family Sampler', '800')" class="w-full block text-center bg-gray-900 text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Best Seller -->
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden transform md:-translate-y-4 transition duration-300 relative border-2 border-brand-orange">
+                    <div class="absolute top-0 right-0 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-bl-lg">BEST VALUE</div>
+                    <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5a?q=80&w=600&auto=format&fit=crop" alt="Crate of Oranges" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900">The Wooden Crate</h3>
+                        <p class="text-gray-500 text-sm mb-4">The traditional gift box.</p>
+                        <div class="flex items-end gap-2 mb-6">
+                            <span class="text-3xl font-bold text-brand-orange">Rs 1400</span>
+                            <span class="text-gray-400 line-through mb-1">Rs 2800</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> 20 KG Weight</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Approx 90-100 Pieces</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Wooden Crate Packaging</li>
+                        </ul>
+                        <button onclick="orderNow('Wooden Crate', '1400')" class="w-full block text-center bg-brand-orange text-white py-3 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Juice Bar Special -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition duration-300 relative">
+                    <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?q=80&w=600&auto=format&fit=crop" alt="Juice" class="w-full h-48 object-cover">
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900">Juice Special</h3>
+                        <p class="text-gray-500 text-sm mb-4">High juice content, mixed sizes.</p>
+                        <div class="flex items-end gap-2 mb-6">
+                            <span class="text-3xl font-bold text-brand-orange">Rs 2500</span>
+                            <span class="text-gray-400 line-through mb-1">Rs 5000</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> 40 KG Weight</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Perfect for Juicing</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-brand-green mr-2"></i> Bulk Savings</li>
+                        </ul>
+                        <button onclick="orderNow('Juice Special', '2500')" class="w-full block text-center bg-gray-900 text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fa-solid fa-quote-left text-4xl text-gray-300 mb-6"></i>
+            <h2 class="font-serif text-3xl font-bold mb-12">What Our Customers Say</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl">
+                    <div class="flex text-brand-orange mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Honestly, I haven't tasted Kinnu this sweet in years. The supermarket ones are dry. These were dripping with juice!"</p>
+                    <p class="font-bold">- Ahmed Khan, Lahore</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl">
+                    <div class="flex text-brand-orange mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-4">"Ordered 5 crates for my sister's wedding guests. Everyone loved them. The packaging was very secure."</p>
+                    <p class="font-bold">- Sarah Bilal, Islamabad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                    <span class="font-serif text-2xl font-bold text-white">Sargodha<span class="text-brand-orange">Gold</span></span>
+                </div>
+                <p class="text-gray-400 max-w-sm">Bringing the pride of Pakistan's agriculture to your table. Authentic, organic, and filled with love.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-brand-light">Contact Us</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><i class="fa-solid fa-phone mr-2"></i> +92 336 0541922</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i> sales@sargodhagold.com</li>
+                    <li><i class="fa-solid fa-location-dot mr-2"></i> Bhalwal Road, Sargodha</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-brand-light">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Home</a></li>
+                    <li><a href="#pricing" class="hover:text-white">Order Now</a></li>
+                    <li><a href="#" class="hover:text-white">Bulk Orders</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Sargodha Gold Oranges. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923360541922?text=Hi!%20I%20want%20to%20order%20Fresh%20Kinnu" target="_blank" class="float-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Order Modal (Hidden by default) -->
+    <dialog id="orderModal" class="p-0 rounded-xl shadow-2xl w-full max-w-md backdrop:bg-black/50">
+        <div class="bg-white p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-serif text-2xl font-bold">Confirm Order</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div class="bg-orange-50 p-4 rounded-lg mb-4 flex gap-4">
+                <div class="w-16 h-16 bg-orange-200 rounded-lg flex items-center justify-center text-2xl">🍊</div>
+                <div>
+                    <p class="font-bold" id="modalProductName">Product Name</p>
+                    <p class="text-brand-orange font-bold">Rs <span id="modalProductPrice">0</span></p>
+                </div>
+            </div>
+            <p class="text-gray-600 text-sm mb-6">Since we deliver fresh, we confirm all orders personally via WhatsApp to ensure you are available to receive the delivery.</p>
+            <button onclick="finalizeOrder()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Send Order on WhatsApp
+            </button>
+        </div>
+    </dialog>
+
+    <script>
+        // Smooth scroll for nav items
+        function scrollToPricing() {
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('orderModal');
+        let currentProduct = "";
+        let currentPrice = "";
+
+        function orderNow(productName, price) {
+            currentProduct = productName;
+            currentPrice = price;
+            document.getElementById('modalProductName').innerText = productName;
+            document.getElementById('modalProductPrice').innerText = price;
+            modal.showModal();
+        }
+
+        function closeModal() {
+            modal.close();
+        }
+
+        function finalizeOrder() {
+            // This constructs a WhatsApp message URL
+            const phoneNumber = "923360541922"; // Updated Number
+            const message = `Hello! I would like to order: ${currentProduct} for Rs ${currentPrice}. Please confirm delivery details.`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Open WhatsApp
+            window.open(url, '_blank');
+            closeModal();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white', 'bg-white/90');
+            }
+        });
+    </script>
+</body>
+</html>
